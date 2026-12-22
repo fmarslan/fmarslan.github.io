@@ -207,3 +207,5 @@ Verify all of the following:
 - Inspect `git diff` and summarize all article, asset, and shared-template changes.
 
 Do not commit, push, publish, or use LinkedIn Post Inspector unless the user separately requests that action.
+
+When publication is authorized, follow the dual-target workflow in `AGENTS.md` and `docs/DEPLOYMENT.md`. Push source to GitHub `main`, then build and deploy the existing ChatGPT Sites project, which serves the public custom domain. Verify the final canonical URLs on `https://fmarslan.com`.

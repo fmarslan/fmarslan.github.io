@@ -27,10 +27,11 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup and validation details.
 
 ## Publishing and SEO
 
-Keep the existing GitHub Pages **Deploy from a branch → main → / (root)** publishing
-source, custom domain `fmarslan.com`, and Enforce HTTPS. No custom Actions workflow or
-Jekyll plugin is required. Standard Liquid templates enhance generated HTML while
-historical article source text stays unchanged.
+Keep the canonical GitHub source on `main` and the existing GitHub Pages branch
+build. The public custom domain `fmarslan.com` is hosted by the separate ChatGPT
+Sites project on Cloudflare, identified in `.openai/hosting.json`.
+Publish both the GitHub source commit and the Sites deployment, then verify the
+live custom domain. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full workflow.
 
 Run `bundle exec jekyll build`, `bundle exec ruby scripts/audit_seo.rb _site`, and
 `node --test tests/language-suggestion.test.cjs` before publishing. The audit checks

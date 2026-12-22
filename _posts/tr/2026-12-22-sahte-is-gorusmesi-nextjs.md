@@ -59,13 +59,17 @@ Uzak sunucuya bağlanmadım, ikinci aşama yükünü almadım ve Next.js'i başl
 
 Bir geliştirme makinesinde kaynak kodlar, SSH anahtarları, paket kayıt defteri kimlik bilgileri, tarayıcı oturumları ve bulut erişim anahtarları aynı kullanıcı hesabından erişilebilir olabiliyor. Böyle bir yükleyicinin etkisi, çalıştığı sürecin erişebildiği kaynaklara bağlı.
 
-Node.js projelerinde çok sayıda bağımlılık, import ve çalıştırılabilir yapılandırma bulunabiliyor. Şüpheli bir çağrı birkaç yüz dosyanın arasında kolayca gözden kaçabilir. IDE'de Debug düğmesine basmak da geliştirme sunucusunu başlatıyorsa aynı tetikleme yoluna girebilir.
+Node.js ekosisteminin bu tür saldırılar açısından özellikle elverişli olduğunu düşünüyorum. Bir projede doğrudan eklediğimiz paketler, kendi bağımlılıklarıyla birlikte yüzlerce pakete dönüşebiliyor. JavaScript kodu geliştirme, paket kurulumu ve derleme süreçlerinde çalışabiliyor. Bu kadar geniş bir bağımlılık ve çalıştırma zincirini tek tek incelemek zor. Şüpheli bir çağrı bir paket, import veya yapılandırma dosyası içinde kolayca gözden kaçabilir. IDE'de Debug düğmesine basmak da geliştirme sunucusunu başlatıyorsa aynı tetikleme yoluna girebilir.
+
+Derlenmiş dillerin de kendine özgü inceleme zorlukları var. Kaynak kodu bulunmayan bir ikili dosyada statik inceleme için disassembly veya decompilation gibi yöntemlerden, kodun gerçekten ne yaptığını anlayabilmek için de kontrollü davranış analizinden faydalanmak gerekebilir. Her iki durumda da önemli olan, tüm çalıştırma zincirini ve programın erişebildiği kaynakları anlamak.
 
 ## AI incelemeyi nasıl hızlandırdı?
 
 Geçmişte bu tür davranışları aramak için gizlenmiş Base64 dizilerini, gömülü kodu ve alışılmadık dosyaları tek tek incelemek gerekebiliyordu. Bu kez AI destekli statik inceleme hızla SVG uzantısının arkasındaki JavaScript'e ve uzaktan kod değerlendiren çağrıya dikkatimi çekti. Ardından dosya yolu, boyut, yapılandırmadaki satır ve hash değerleri üzerinden bulguları doğruladım.
 
-Burada AI'ın bana sağladığı şey, geniş bir kaynak ağacı içinde nereden bakmaya başlamam gerektiğini hızla göstermekti. Kodun çalıştırılmasına izin vermeden bu incelemeyi yapabilmek önemli.
+Burada AI'ın bana sağladığı şey, geniş bir kaynak ağacı içinde nereden bakmaya başlamam gerektiğini hızla göstermekti. Günümüzde AI, bağımlılık ve kaynak kod incelemesini, şüpheli dosyaların ayıklanmasını ve izole ortamda elde edilen davranış kayıtlarının yorumlanmasını ciddi ölçüde hızlandırabiliyor. Bulguların doğrulanması ve kodun hangi yetkilerle çalışacağına karar verilmesi ise hâlâ mühendislik işi.
+
+Bu nedenle güvenmediğim bir projeyi değerlendirirken en sağlıklı yaklaşımın yalıtılmış bir sandbox'ta önce statik analiz yapmak, gerekiyorsa kontrollü koşullarda davranışını incelemek olduğunu düşünüyorum. Bu vakada statik kanıtlar yeterliydi.
 
 ## Daha önce aynı yöntem kullanılmış mı?
 

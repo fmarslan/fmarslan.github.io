@@ -59,13 +59,17 @@ I did not contact the remote server, retrieve the second-stage payload or start 
 
 Source code, SSH keys, package registry credentials, browser sessions and cloud access keys can all be accessible to the same user on a development workstation. The impact of such a loader depends on the resources available to the process running it.
 
-Node.js projects can contain many dependencies, imports and executable configuration files. A suspicious call can easily escape notice among hundreds of other files. Clicking Debug in an IDE could reach the same trigger if it starts the development server.
+I think the Node.js ecosystem is particularly attractive for this kind of attack. A project's direct dependencies can bring in hundreds of other packages. JavaScript can run during development, package installation and builds. Inspecting every part of such a large dependency and execution chain is difficult. A suspicious call can easily go unnoticed in a package, import or configuration file. Clicking Debug in an IDE could reach the same trigger if it starts the development server.
+
+Compiled languages have their own challenges. For a binary without source code, static analysis may involve disassembly or decompilation. Controlled behavioral analysis can also help us understand what a program actually does. In either case, I want to understand the full execution chain and which resources the program can access.
 
 ## How AI accelerated the investigation
 
 In the past, finding behavior like this could mean inspecting hidden Base64 strings, embedded code and unusual files one at a time. This time, AI-assisted static analysis quickly drew my attention to the JavaScript behind the SVG extension and the remote code evaluation call. I then verified the findings against the file path, size, configuration line and hash values.
 
-AI helped me identify where to begin looking in a large source tree. Being able to do that analysis before allowing the code to run is valuable.
+AI helped me identify where to begin looking in a large source tree. Today it can speed up dependency and source code reviews, help identify suspicious files, and assist with interpreting behavior logs collected in an isolated environment. Verifying the findings and deciding which privileges a program should have still requires engineering judgment.
+
+For these reasons, I believe that the safest approach to an untrusted project is to start with static analysis in an isolated sandbox and, when needed, examine its behavior under controlled conditions. In this case, the static evidence was sufficient.
 
 ## Has this technique been used before?
 
