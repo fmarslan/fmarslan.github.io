@@ -1089,5 +1089,44 @@
         "width": 1599
       }
     ]
+  },
+  "/assets/img/recruitment-case/cover.png": {
+    "width": 1536,
+    "height": 1024,
+    "src": "/assets/optimized/bc8ad3ce220be378-1536.webp",
+    "variants": [
+      {
+        "src": "/assets/optimized/bc8ad3ce220be378-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/bc8ad3ce220be378-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/optimized/bc8ad3ce220be378-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/recruitment-case/evidence-en.png": {
+    "width": 1200,
+    "height": 630,
+    "src": "/assets/img/recruitment-case/evidence-en.png"
+  },
+  "/assets/img/recruitment-case/evidence-tr.png": {
+    "width": 1200,
+    "height": 630,
+    "src": "/assets/img/recruitment-case/evidence-tr.png"
+  },
+  "/assets/img/recruitment-case/flow-en.png": {
+    "width": 1200,
+    "height": 960,
+    "src": "/assets/img/recruitment-case/flow-en.png"
+  },
+  "/assets/img/recruitment-case/flow-tr.png": {
+    "width": 1200,
+    "height": 960,
+    "src": "/assets/img/recruitment-case/flow-tr.png"
   }
 }
