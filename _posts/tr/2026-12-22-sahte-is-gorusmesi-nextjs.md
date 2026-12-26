@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Bir İş Görüşmesi, 182 Bayt ve Next.js: Geliştiricileri Hedefleyen Bir Saldırı"
+title: "Sahte iş görüşmesindeki Next.js projesini nasıl inceledim?"
 date: 2026-12-22
 description: "Sahte işe alım e-postasından Next.js yapılandırmasına ve SVG kılığındaki 182 baytlık JavaScript yükleyicisine uzanan gerçek olayın statik analizi."
 lang: tr-TR

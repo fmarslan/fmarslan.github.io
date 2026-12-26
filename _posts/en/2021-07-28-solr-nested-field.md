@@ -1,15 +1,15 @@
 ---
 layout: post
-title: "Solr Nested Field"
+title: "How to Configure Nested Documents in Solr 8.7"
 date: 2021-07-28
-description: "A short technical note on Solr Nested Field, outlining the basic approach and actionable steps."
+description: "Configure a Solr 8.7 schema for nested documents. Follow the parent and child fields from indexing to a query that returns children with the parent."
 categories: Solr
 lang: en-US
 translation_key: "solr-nested-field-d1828d04"
 permalink: /en/2021/07/28/solr-nested-field.html
 ---
 
-There is a nice feature like nested field in Solr. Let's briefly talk about what kind of configuration we need to make to benefit from this feature (these explanations are for version 8.7).
+How do you return child documents alongside their parent in Solr 8.7? Start with the schema fields, index a nested document, then request the children with `fl=*,[child]`.
 
 Step 1 scheme.xml content should be as follows
 

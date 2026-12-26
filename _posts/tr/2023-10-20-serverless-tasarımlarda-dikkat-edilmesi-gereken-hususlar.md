@@ -1,9 +1,9 @@
 ---
 layout: post
-title: "Serverless Bir Mimari Hazırlarken Dikkat Etmeniz Gereken Önemli Noktalar"
+title: "Serverless mimari tasarlarken nelere dikkat etmeli?"
 categories: javascript
 lang: tr-TR
-description: "Serverless Bir Mimari Hazırlarken Dikkat Etmeniz Gereken Önemli Noktalar konusunda temel yaklaşımı ve uygulanabilir adımları özetleyen kısa bir teknik not."
+description: "Serverless mimaride servis sınırları, sürüm uyumluluğu, maliyet ve izleme kararlarının dağıtım sürecini nasıl etkilediğini inceleyin."
 translation_key: "serverless-tasarmlarda-dikkat-edilmesi-gereken-hususlar-d8d46e21"
 image: "/assets/img/saas-faas.png"
 permalink: /javascript/2023/10/20/serverless-tasarimlarda-dikkat-edilmesi-gereken-hususlar.html
@@ -11,7 +11,7 @@ permalink: /javascript/2023/10/20/serverless-tasarimlarda-dikkat-edilmesi-gereke
 
 *Görsel [Bing Görüntü Oluşturucu](https://www.bing.com/images/create) ile hazırlanmıştır*
 
-Mikro servisler, yazılım geliştirme dünyasında giderek daha fazla popülerlik kazanıyor. Büyük monolitik uygulamaların yerine, daha küçük ve bağımsız hizmetlerin bir araya getirildiği bu yaklaşım, geliştirme süreçlerini hızlandırabilir ve ölçeklenebilirliği artırabilir. Özellikle FaaS ile desteklendiğinde çok başarılı sonuçlara ulaşılabilir. Ancak, serverless mimarisi başarıyla uygulanırken dikkat edilmesi gereken bir dizi önemli nokta vardır. Bu blog yazısında, serverless mimarinizi hazırlarken dikkate almanız gereken temel konuları ele alacağız. Öncelikle serverless bir mimaride yaşayabileceğiniz potansiyel sorunları düşünecek olursak:
+Bir iş akışını birden fazla fonksiyona böldüğümüzde hangi servis hangi işten sorumlu olacak? Serverless mimaride bu sınırları çizerken sürüm uyumluluğunu, maliyeti ve hataları nasıl izleyeceğimizi de düşünmemiz gerekiyor.
 
 - Versionlama, uyumluluk dpeloyment süreçleri karmaşıktır.
 - İş bütünlüğünü sağlamak zordur.

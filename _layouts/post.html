@@ -7,22 +7,23 @@ layout: base
   {%- assign t = site.data.i18n[language_code] | default: site.data.i18n.tr -%}
   {%- assign word_count = content | number_of_words -%}
   {%- assign reading_time = word_count | divided_by: 200 | plus: 1 -%}
-  <article class="post-article" itemscope itemtype="https://schema.org/BlogPosting">
+  {%- capture post_title -%}{%- include page-title.html -%}{%- endcapture -%}
+  <article class="post-article">
     <header class="post-hero">
       {%- if page.categories and page.categories != empty -%}
       <p class="post-kicker">{{ page.categories | join: " · " }}</p>
       {%- endif -%}
-      <h1 itemprop="headline">{{ page.title }}</h1>
+      <h1>{{ post_title | escape }}</h1>
       {%- if page.description -%}
-      <p class="post-deck" itemprop="description">{{ page.description }}</p>
+      <p class="post-deck">{{ page.description }}</p>
       {%- endif -%}
     </header>
     {%- if page.image -%}
     <figure class="post-cover">
-      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" fetchpriority="high">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: post_title | escape }}" fetchpriority="high">
     </figure>
     {%- endif -%}
-    <div class="post-body" itemprop="articleBody">
+    <div class="post-body">
       {%- assign article_body = content -%}
       {%- if article_body contains '<h1' -%}
         {%- assign article_body = article_body | replace: '<h5', '<h6' | replace: '</h5>', '</h6>' | replace: '<h4', '<h5' | replace: '</h4>', '</h5>' | replace: '<h3', '<h4' | replace: '</h3>', '</h4>' | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' -%}
@@ -33,7 +34,7 @@ layout: base
       <div class="post-byline">
         <a rel="author" href="{% if language_code == 'en' %}{{ '/en/about/' | relative_url }}{% else %}{{ '/about/' | relative_url }}{% endif %}">{{ site.author.name }}</a>
         <span aria-hidden="true">·</span>
-        <time itemprop="datePublished" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: t.date_format }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: t.date_format }}</time>
         <span aria-hidden="true">·</span>
         <span>{{ reading_time }} {% if language_code == 'tr' %}dk okuma{% else %}min read{% endif %}</span>
       </div>

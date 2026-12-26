@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "TAR Vault Sync: From a Personal Need to a First Test Release in 24 Hours"
+title: "TAR Vault Sync from Idea to First Test Release in 24 Hours"
 date: 2026-09-20 15:00:00 +0300
 description: "How restoring my development workspaces led to TAR Vault Sync: technology choices, new ways of working with AI agents, and a first test release after 24 hours of work."
 image: /assets/img/tar-vault-sync-24-hours-en.png

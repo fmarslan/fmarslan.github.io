@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Adapting Technology to Regulation, Rather Than Regulation to Technology"
+title: "Designing Software for Changing Regulations"
 date: 2026-07-15
 description: "Lessons from electronic invoicing and industrial integration: separating shared models from local rules to prepare systems for regulatory change."
 image: /assets/img/adapting-technology-to-regulation.png

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "jsDelivr ile GitHub Dosyalarını CDN Üzerinden Sunmak (Kısa ve Net Rehber)"
+title: "GitHub dosyasını jsDelivr CDN’de bir commit’e sabitleme"
 date: 2026-01-09 10:00:00 +0300
-description: Public GitHub repo dosyalarını jsDelivr ile commit-bazlı, immutable ve cache-friendly şekilde CDN üzerinden sunmanın pratik yolu.
+description: "GitHub’daki bir JavaScript dosyasını commit SHA ile sabit bir jsDelivr adresine dönüştürün. Adresi HTML’de kullanıp curl ile kontrol edin."
 tags:
   - cdn
   - jsdelivr
@@ -12,66 +12,35 @@ tags:
 lang: tr-TR
 translation_key: "jsdelivr-ile-github-dosyalarini-cdn-uzerinden-sunmak-0e1ef7af"
 permalink: /2026/01/09/jsdelivr-ile-github-dosyalarini-cdn-uzerinden-sunmak.html
+x_default_url: /2026/01/09/jsdelivr-ile-github-dosyalarini-cdn-uzerinden-sunmak.html
+image: /assets/img/jsdelivr-commit-pin.png
+image_alt: "Dallanan bir çizgide tek bir commit’i gösteren işaret"
 ---
 
-Public bir GitHub reposundaki tek bir dosyayı hızlı, güvenli ve cache problemi yaşamadan servis etmek istiyorsanız, çoğu senaryo için ekstra altyapıya gerek yok.
-**jsDelivr**, GitHub’ı doğrudan CDN kaynağı gibi kullanmanıza izin verir.
+`main` dalına yeni kod gönderdiğinizde aynı adres artık farklı bir dosyaya işaret edebilir. Sayfanın incelediğiniz sürümü yüklemesi için jsDelivr adresinde `@` işaretinden sonra commit SHA değerinin tamamını yazın.
 
-Bu yazı “neden”den çok **“nasıl doğru kullanılır”** kısmına odaklanıyor.
+## GitHub dosyasını belirli bir sürüme sabitleme
 
-
-
-## Temel URL formatı
+Örneğin bu blogdaki [post-enhancements.js dosyasının](https://github.com/fmarslan/fmarslan.github.io/blob/a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js) belirli bir sürümünü alalım. CDN adresinde depo adını, commit kimliğini ve dosya yolunu koruyoruz.
 
 ```text
-https://cdn.jsdelivr.net/gh/<user>/<repo>@<version>/<path>
-```
-
-* `<user>`: GitHub kullanıcı adı
-* `<repo>`: repository adı
-* `<version>`: **commit SHA**, tag veya branch
-* `<path>`: repo içindeki dosya yolu
-
-> Kritik nokta: **version olarak commit SHA kullanın.**
-> Branch veya `main` kullanmak cache sürprizi üretir.
-
-
-
-## Gerçek örnek (bu blogtaki dosya)
-
-Kaynak dosya (GitHub):
-
-```
-https://github.com/fmarslan/fmarslan.github.io/blob/a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js
-```
-
-jsDelivr CDN URL:
-
-```
 https://cdn.jsdelivr.net/gh/fmarslan/fmarslan.github.io@a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js
 ```
 
-HTML içinde kullanım:
+Herkese açık başka bir depo için `https://cdn.jsdelivr.net/gh/<sahip>/<depo>@<commit>/<yol>` kalıbını kullanın. GitHub’daki kalıcı bağlantıdan SHA değerini ve ardından gelen dosya yolunu alın.
+
+## Sabit sürümü HTML’de kullanma
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/fmarslan/fmarslan.github.io@a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js"></script>
 ```
 
-Bu URL:
+Yeni sürüme geçerken `src` içindeki SHA değerini değiştirin. Yeni adresin önbellek kaydı ayrı tutulur. Eski adresi kullanan sayfalar önceki sürümü yüklemeye devam eder.
 
-* Immutable’dır
-* CDN cache’i güvenle çalışır
-* Dosya değiştiğinde **yeni commit = yeni URL** demektir
-
-
-
-## CLI ve runtime örnekleri
-
-### curl
+## Yanıtı curl veya Node.js ile kontrol etme
 
 ```bash
-curl -L \
-"https://cdn.jsdelivr.net/gh/fmarslan/fmarslan.github.io@a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js"
+curl -fL "https://cdn.jsdelivr.net/gh/fmarslan/fmarslan.github.io@a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js"
 ```
 
 ### Node.js
@@ -89,59 +58,10 @@ const content = await res.text();
 console.log(content);
 ```
 
+## Sorun giderme
 
+**404 hatası.** Depo sahibini, depo adını ve dosya yolundaki büyük küçük harfleri kontrol edin. GitHub bağlantısını açıp dosyanın o commit’te bulunduğunu ve herkese açık olduğunu doğrulayın.
 
-## İyi uygulamalar (prod için önemli)
+**Eski sürüm.** Sayfanın yüklediği betiğin adresindeki SHA değerini yayımlamak istediğiniz commit ile karşılaştırın. Yeni bir commit göndermek sayfadaki sabit adresi değiştirmez.
 
-* **Commit SHA kullan**
-  → cache invalidation derdi yok.
-* Dosya güncellendiyse
-  → **yeni commit, yeni URL**.
-* jsDelivr **sadece public repo** sunar.
-* Kimlik doğrulama, gizli veri, PII varsa
-  → bu yöntem **yanlış**.
-* Kritik prod yükleri için
-  → S3 + CloudFront / Cloudflare gibi kendi edge çözümünü düşün.
-
-
-
-## Sık görülen sorunlar
-
-**404 alıyorum**
-
-* Repo adı, path veya commit SHA yanlış.
-* Dosya o commit’te gerçekten var mı kontrol et.
-
-**Dosya eski geliyor**
-
-* Branch kullanıyorsun.
-* Commit SHA’ya geç.
-
-**Kurumsal ağda erişim yavaş**
-
-* jsDelivr rate-limit veya network politikası.
-* Alternatif CDN gerekebilir.
-
-
-
-## Ne zaman mantıklı, ne zaman değil?
-
-**Mantıklı**
-
-* Blog, dokümantasyon, statik JS/CSS
-* Küçük helper script’ler
-* Immutable asset’ler
-
-**Mantıksız**
-
-* Gizli kod
-* Sık değişen runtime bağımlılıkları
-* SLA gerektiren kritik prod bileşenleri
-
-
-
-Özetle:
-Eğer **public**, **küçük** ve **değiştiğinde URL’si de değişsin** diyorsan, jsDelivr yeterli.
-Burada sorun teknik değil; **yanlış yerde branch URL kullanmak**.
-
-İstersen bir sonraki adımda aynı dosyanın **S3 + CloudFront** veya **Cloudflare Workers** karşılığını yan yana koyup farklarını netleştirebiliriz.
+Bu yöntem küçük, herkese açık JavaScript ve CSS dosyaları için uygun. Özel dosyaları ve kimlik doğrulama gerektiren içerikleri erişimini denetlediğiniz bir serviste tutun.

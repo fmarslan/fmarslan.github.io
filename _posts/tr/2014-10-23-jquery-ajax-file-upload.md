@@ -1,21 +1,21 @@
 ---
 layout: post
-title: "JQuery Ajax File Upload"
+title: "jQuery AJAX ve FormData ile dosya yükleme"
 categories: javascript
 lang: tr-TR
-description: "JQuery Ajax File Upload konusunda temel yaklaşımı ve uygulanabilir adımları özetleyen kısa bir teknik not."
+description: "Dosya alanından seçilen ilk dosyayı FormData ile bir POST isteğine ekleyin. Örnekte jQuery.ajax ayarlarını ve uploadFile alanını görebilirsiniz."
 translation_key: "jquery-ajax-file-upload-cf292745"
 permalink: /javascript/2014/10/23/jquery-ajax-file-upload.html
 ---
 
-Eğer birgün JQuery ajax ile dosya upload etmek isterseniz aşağıdaki gibi bir kodu input file nesnesinin change metodunda çalıştırarak yapabilirsiniz
+Dosya seçildiğinde çalışan `change` fonksiyonunda `item` dosya alanını temsil ediyor. Seçilen ilk dosyayı `FormData` nesnesine ekleyip `jQuery.ajax` ile gönderiyoruz.
 
 ```javascript
 var data = new FormData();
     data.append('uploadFile', item.files[0]);
     jQuery.ajax({
         type : 'post',
-        url : /upload?name=' + item.files[0].name,
+        url : '/upload?name=' + encodeURIComponent(item.files[0].name),
         data : data,
         cache : false,
         contentType : false,

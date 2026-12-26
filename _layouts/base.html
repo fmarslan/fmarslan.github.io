@@ -19,7 +19,7 @@
   {%- endif -%}
   {%- assign site_name = site.title | default: site.author.name | default: "Website" -%}
   {%- assign seo_override = site.data.seo_overrides[page.url] -%}
-  {%- assign page_title = seo_override.title | default: page.seo_title | default: page.title | default: site_name -%}
+  {%- capture page_title -%}{%- include page-title.html -%}{%- endcapture -%}
   {%- assign full_title = page_title -%}
   {%- assign branded_title_size = page_title.size | plus: site_name.size | plus: 3 -%}
   {%- unless page_title contains site_name -%}

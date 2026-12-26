@@ -1,6 +1,6 @@
 ---
 layout: "post"
-title: "Telefonda Bir Komut, Kubernetes Üzerinde Bir Ekip: Geliştirme Ortamımda Denetimli Otomasyon"
+title: "Yapay zekâ ajanlarını telefondan nasıl yönetiyorum?"
 date: "2026-10-07 07:05:00 +0300"
 description: "ChatGPT üzerinden uzaktan yönettiğim geliştirme ortamı: Kubernetes, uzman agent’lar, bağımsız review ve GitOps ile işleri ilerletirken kararları görünür tutmak."
 image: "/assets/img/controlled-agent-automation.png"

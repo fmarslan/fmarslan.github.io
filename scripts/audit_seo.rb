@@ -1,10 +1,62 @@
 require 'nokogiri'
 require 'json'
 require 'uri'
+require 'time'
+
+# Include standalone JSON-LD, nested nodes and @graph entries across all scripts.
+def schema_nodes(value)
+  case value
+  when Array then value.flat_map { |item| schema_nodes(item) }
+  when Hash
+    nodes = value.key?('@type') ? [value] : []
+    nodes + value.values.flat_map { |item| schema_nodes(item) }
+  else []
+  end
+end
+
+def audit_article(doc, nodes, path, errors)
+  article_types = %w[Article BlogPosting NewsArticle TechArticle]
+  articles = nodes.select do |node|
+    Array(node['@type']).any? { |type| article_types.include?(type.split('/').last) }
+  end
+  doc.css('[itemtype], [typeof]').each do |node|
+    types = (node['itemtype'] || node['typeof']).split.map { |type| type.split(/[\/:]/).last }
+    errors << [path, 'duplicate article markup outside JSON-LD'] if (types & article_types).any?
+  end
+  unless articles.size == 1 && articles.first['@type'] == 'Article'
+    errors << [path, "expected one JSON-LD Article, found #{articles.size} article nodes"]
+    return
+  end
+
+  article = articles.first
+  title = doc.at_css('h1')&.text.to_s.strip
+  titles = [article['headline'], article['name'], doc.at_css('meta[property="og:title"]')&.[]('content'),
+            doc.at_css('meta[name="twitter:title"]')&.[]('content')]
+  errors << [path, 'article title mismatch'] unless !title.empty? && titles.all? { |t| t == title }
+  canonical = doc.at_css('link[rel="canonical"]')&.[]('href')
+  errors << [path, 'article canonical mismatch'] unless article['url'] == canonical && article['mainEntityOfPage'] == canonical
+  locale = doc.at_css('meta[property="og:locale"]')&.[]('content').to_s.tr('_', '-')
+  errors << [path, 'article language mismatch'] unless article['inLanguage'] == locale && locale.split('-').first == doc.at_css('html')['lang']
+  image = doc.at_css('meta[property="og:image"]')&.[]('content')
+  errors << [path, 'article image mismatch'] unless image.to_s.start_with?('https://') && article['image'] == image
+  author = nodes.find { |node| node['@type'] == 'Person' && node['@id'] == 'https://fmarslan.com/#person' }
+  byline = doc.at_css('.post-byline a[rel="author"]')
+  unless author && byline && article['author'] == {'@id' => author['@id']} && author['name'] == byline.text.strip
+    errors << [path, 'article author does not resolve to byline']
+  end
+  begin
+    published = Time.iso8601(article['datePublished'].to_s)
+    modified = Time.iso8601(article['dateModified'].to_s)
+    errors << [path, 'article date mismatch'] unless modified >= published && article['datePublished'] == doc.at_css('.post-byline time')&.[]('datetime')
+  rescue ArgumentError
+    errors << [path, 'invalid article dates']
+  end
+end
 
 root = File.expand_path(ARGV[0] || '_site')
 errors = []
 pages = {}
+article_count = 0
 Dir.glob("#{root}/**/*.html").each do |file|
   doc = Nokogiri::HTML(File.read(file))
   next if doc.at_css('meta[http-equiv="refresh"]')
@@ -27,14 +79,18 @@ Dir.glob("#{root}/**/*.html").each do |file|
     errors << [path, "missing #{name}"] if doc.at_css("meta[property='#{name}']")&.[]('content').to_s.strip.empty?
   end
   errors << [path, 'missing JSON-LD'] if doc.css('script[type="application/ld+json"]').empty?
+  nodes = []
   doc.css('script[type="application/ld+json"]').each do |script|
     begin
-      data = JSON.parse(script.text)
-      graph = data.fetch('@graph', [])
-      errors << [path, 'missing page schema'] unless graph.any? { |node| %w[WebPage Article ProfilePage].include?(node['@type']) }
+      nodes.concat(schema_nodes(JSON.parse(script.text)))
     rescue JSON::ParserError => e
       errors << [path, "invalid JSON-LD: #{e.message[0, 80]}"]
     end
+  end
+  errors << [path, 'missing page schema'] unless nodes.any? { |node| %w[WebPage Article ProfilePage].include?(node['@type']) }
+  if doc.at_css('.post-article, meta[property="og:type"][content="article"]')
+    article_count += 1
+    audit_article(doc, nodes, path, errors)
   end
   doc.css('meta[property="og:image"], link[rel="icon"], link[rel="alternate icon"]').each do |node|
     url = node['content'] || node['href']
@@ -121,5 +177,6 @@ Dir.glob("#{root}/**/*.html").each do |file|
     errors << [file.delete_prefix(root), "invalid redirect #{target}"]
   end
 end
-puts JSON.pretty_generate({pages: pages.size, sitemap_urls: urls.size, errors: errors})
+errors << ['site', 'no articles checked'] if article_count.zero?
+puts JSON.pretty_generate({pages: pages.size, articles: article_count, sitemap_urls: urls.size, errors: errors})
 exit(errors.empty? ? 0 : 1)

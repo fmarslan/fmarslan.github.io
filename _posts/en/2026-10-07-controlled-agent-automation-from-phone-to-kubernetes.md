@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "One Command on My Phone, a Team on Kubernetes: Controlled Automation in My Development Environment"
+title: "How I Coordinate AI Agents from My Phone"
 date: 2026-10-07 07:05:00 +0300
 description: "How I manage development remotely through ChatGPT, using Kubernetes, specialist agents, independent review and GitOps while keeping decisions visible."
 image: /assets/img/controlled-agent-automation.png

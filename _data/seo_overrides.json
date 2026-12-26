@@ -65,14 +65,8 @@
   "/docker/2024/12/01/docker-compose-ile-uretim-icin-olceklenebilir-uygulama-mimarisi-app-database-ve-proxy.html": {
     "description": "Bu mimari, bir web uygulaması (app), bir veritabanı (db) ve bir ters proxy (nginx) gibi üç temel bileşenden oluşan kompakt bir Docker-Compose yapısıdır. Hem…"
   },
-  "/easyrsa/2021/04/11/openvpn-ve-easyrsa-ile-yeni-sertifika-olusturma.html": {
-    "description": "Lazım olduğunda hatırlamak adına küçük bi not ca dosyası hazır olmalı siteminiz kurulu olmalı Sertifika İsteği Oluşturma İmzalama Doğrulama Sertifikaları…"
-  },
   "/elasticsearch/2020/11/28/elastic-search-python-ile-veri-indeksleme.html": {
     "description": "Elimizdeki bir csvden verileri okuyarak elastic search indeksleme işlemini yapcağız. Burada önemli bir nokta işlemlerin hepsi rest api üzerinden…"
-  },
-  "/en/2014/10/23/jquery-ajax-file-upload.html": {
-    "description": "If you want to upload a file with JQuery ajax one day, you can do it by running a code like the one below in the change method of the input file object."
   },
   "/en/2014/10/23/timeout-javascript.html": {
     "description": "Those who want to put a timer on your page for time out can edit the code below."
@@ -107,17 +101,11 @@
   "/en/2014/11/07/computer-shutdown-or-restart.html": {
     "description": "To restart and shut down the computer via command line or software You need to run Shutdown.exe with the following parameters according to your needs.…"
   },
-  "/en/2014/11/07/html5-video-tag.html": {
-    "description": "Do you want to use a video player on your site? Don’t worry too much. Thanks to HTML5, you can use the <video/> tag like the <img/> tag. You can look here…"
-  },
   "/en/2014/11/09/windows-8-login-password-reset.html": {
     "description": "When you want to reset Windows 8 login password, follow the steps below Start your computer with any software that supports NTFS command system. (E.g. Hiren…"
   },
   "/en/2014/11/10/creating-dynamic-json-object-with-javascript.html": {
     "description": "While programming in Javascript, you may want to create a json object according to the data during the run, the following code will help you."
-  },
-  "/en/2014/11/10/json-object-merge.html": {
-    "description": "You can use the jQuery.extends method to compare the two json objects you have. The first parameter, which can take the value true/false, if given true…"
   },
   "/en/2014/11/24/file-compression-using-winrar-with-batch-file.html": {
     "description": "To compress a folder using winrar with batch file, the following commands may be useful. Arrange the file addresses according to your needs."
@@ -142,9 +130,6 @@
   },
   "/en/2015/06/12/taking-a-picture-of-a-web-page.html": {
     "description": "Add the Html2Canvas library and jQuery library to your site, then you can capture the screenshot with the code below."
-  },
-  "/en/2015/09/21/jsf-1-2-inputdate.html": {
-    "description": "The inputdate and render classes are below. You need to add the xdsoft datetimepicker (jQuery) library to your page. Input Date InputDateRender"
   },
   "/en/2017/04/07/creating-a-google-maps-polygon-from-wkt-information.html": {
     "description": "From time to time, we may need to draw polygons on a map. In such a case, if the data you have is in WKT format and you do not use any layers, you can draw…"
@@ -229,17 +214,11 @@
   "/en/2021/04/02/creating-updating-solr-collection.html": {
     "description": "These days, when we started using Solr intensively after changing the Elastic Search license, we generally install Solr Collection. And instead of going…"
   },
-  "/en/2021/04/11/creating-a-new-certificate-with-openvpn-and-easyrsa.html": {
-    "description": "A small note ca file should be ready and your system should be installed to remember when you need it. Creating a Certificate Request signing verification…"
-  },
   "/en/2021/07/03/where-is-the-software-industry-heading.html": {
     "description": "In this article, I wanted to share my humble thoughts about the software industry. There may be people who have different opinions, if they share them, I…"
   },
   "/en/2021/07/23/ubuntu-wifi-settings.html": {
     "description": "In step 1, let’s check the existing network hardware and find out its name. addition to file content We apply the settings After restarting, if your wifi…"
-  },
-  "/en/2021/07/28/solr-nested-field.html": {
-    "description": "There is a nice feature like nested field in Solr. Let’s briefly talk about what kind of configuration we need to make to benefit from this feature (these…"
   },
   "/en/2021/08/19/error-eperm-operation-not-permitted-symlink.html": {
     "title": "npm EPERM symlink error on FAT32 in Linux",
@@ -263,9 +242,6 @@
   "/en/2022/06/05/some-advice-for-new-graduates-and-students-based-on-my-10-years-of-experience.html": {
     "description": "Preliminary Reminder: There are criticisms in this article. There are definitely exceptions to these criticisms. Here we evaluate/criticize general…",
     "title": "Career Advice from 10+ Years in Software"
-  },
-  "/en/2022/10/23/python-windows-11-virtual-environment-problem.html": {
-    "description": "If you get the following error when you want to use virtual env in Windows 11 with Python: for solution powershell Set-ExecutionPolicy -Scope CurrentUser…"
   },
   "/en/2023/06/16/chat-gpt-api-usage.html": {
     "description": "This Python application allows you to create a simple text-based chat application using the ChatGPT API. First, enter the API endpoint URL and your API key…"
@@ -371,14 +347,8 @@
     "description": "Helm, Kubernetes üzerinde uygulamaları paketlemek, dağıtmak ve yönetmek için kullanılan en güçlü araçlardan biridir. Bu yazıda, Helm’in temel çalışma…",
     "title": "Helm Chart’larını Localde Render Etme ve Yönetme"
   },
-  "/html/2014/11/07/html5-video-tag.html": {
-    "description": "Sitenizde Video player mi kullanmak istiyorsunuz kendinizi çok yormayın HTML5 sayesinde <img/> tagı gibi <video/> tagını kullanabilirsiniz. Detaylı bilgi…"
-  },
   "/java/2014/10/24/java-servlet-dosya-yukleme-post-method.html": {
     "description": "Javada servlet aracılığı ile dosya yükleme"
-  },
-  "/java/2014/11/10/json-object-merge.html": {
-    "description": "Elinizde bulunan iki json objeyi karsılastırmak icin jQuery.extends metodunu kullanabilirsiniz ilk parametre olan true/false degerini alabilen parametre…"
   },
   "/java/2015/05/13/log4j-mail-ozellestirme.html": {
     "description": "log4j ile yazılan logları mail olarak göndermek için yapılandırdınız fakat gönderdiğiniz mailleri size özel biçimlendirmek istiyorsunuz onun için yapmanız…"
@@ -388,9 +358,6 @@
   },
   "/java/2020/12/11/log4j2-ile-rabbit-mq-log-yazmak.html": {
     "description": "Log4j2 ile rabbit mqya log yazdırmak için basit bir kaç ayarı burada paylaşmaya çalışacağım log4j2 xml yapılandırmasında packages olarak kullanacağımız…"
-  },
-  "/javascript/2014/10/23/jquery-ajax-file-upload.html": {
-    "description": "Eğer birgün JQuery ajax ile dosya upload etmek isterseniz aşağıdaki gibi bir kodu input file nesnesinin change metodunda çalıştırarak yapabilirsiniz"
   },
   "/javascript/2014/10/23/timeout-javascript.html": {
     "description": "Sayfanıza time out için zaman sayacı koymak isteyenler aşağıdaki kodu düzenleyebilirler"
@@ -448,9 +415,6 @@
   },
   "/jsf/2015/02/04/jsf-ikonlu-buton-hazirlama.html": {
     "description": "Jsf framework kullanırken kullandığınız submit butonlar için ikon kullanmak istiyorsanız aşağıdaki gibi kendinize özgü bir button hazırlayabilirsiniz…"
-  },
-  "/jsf/2015/09/21/jsf-12-inputdate.html": {
-    "description": "inputdate ve render classları aşağıdadır sayfanıza xdsoft datetimepicker(jQuery) kütüphanesini eklemeniz gerekmektedir. Input Date InputDateRender"
   },
   "/kariyer/2022/06/05/yeni-mezun-arkadaslara-tavsiyeler.html": {
     "description": "Ön Hatırlatma: Bu yazıda eleştiriler mevcuttur bu eleştirilerde mutlaka istisnalar vardır burada istisnaları değil genel yaklaşımları…",
@@ -510,9 +474,6 @@
     "description": "Görsel Spilo resmi repository hesabindan alinmistir PostgreSQL, dayanıklılığı, geniş ölçeklenebilirliği ve yüksek performansı ile bilinen bir veritabanı…",
     "title": "Spilo, Patroni ve WAL-G ile PostgreSQL Cluster"
   },
-  "/python/2022/10/23/windows-11-python-virtual-environment-unauthorized-access-problem.html": {
-    "description": "Python ile windows 11 de virtual env kullanmak istediğiniz aşağıdaki hatayı aldıysanız Çözüm için powershell Set-ExecutionPolicy -Scope CurrentUser…"
-  },
   "/raspberry/2021/09/10/raspberry-custom-image-hazirlama.html": {
     "description": "Bazen yaptığımız yazılımlarda veya başka bir sebepten işletim sistemi kurulum imagelarının içerisine müdahale ederek bazı ayarların yapılı gelmesi veya…"
   },
@@ -525,9 +486,6 @@
   },
   "/solr/2021/04/02/solr-collection-olusturma-guncelleme.html": {
     "description": "Elastic Search lisans değiştirdikten sonra yoğun bi şekilde solr kullanmaya başladığımız şu günlerde genelde solr Collection yükleme işlemi yapıyoruz. ve…"
-  },
-  "/solr/2021/07/28/solr-nested-field.html": {
-    "description": "Solrda nested field gibi güzel bir yetenek mevcut bu yetenekten faydalanmak için nasıl bir yapılandırma yapmamız gerekiyor kısaca değinecek olursak (bu…"
   },
   "/solr/2021/09/10/solr-cloud-notlar.html": {
     "description": "leader seçimi UP config DELETE config Kaynak"
@@ -544,10 +502,6 @@
   },
   "/tools/2020/11/13/s3-fileserver-connect-on-cli.html": {
     "description": "S3 server git mantığı ile çalışır her bir repo için bir bucket diyebiliriz aynı şekilde istediğiniz kadar alt altta klasör oluşturduğunuzu düşünün(sadece…"
-  },
-  "/tr/2026/07/28/kubernetes-kustomize-helm-chart-ve-gitops-nedir.html": {
-    "description": "Kubernetes öğrenmeye başlayanların karşısına kısa süre içinde yeni kavramlar çıkar: YAML manifestleri, Helm Chart, Kustomize, GitOps, Argo CD ve Flux. Bu…",
-    "title": "Kubernetes, Kustomize, Helm Chart ve GitOps"
   },
   "/vbscript/2014/11/24/windows-vbscriptile-dosya-sikistirma.html": {
     "description": "VBScript ile dosya sıkıştırma yapmak için aşağıdaki kod işinizi görebilir"
@@ -630,12 +584,6 @@
   "/2026/01/05/dokumantasyon-nerede-biter-muhendislik-nerede-baslar.html": {
     "title": "Dokümantasyon ve Mühendislik Arasındaki Sınır"
   },
-  "/en/2026/01/09/serving-github-files-via-cdn-with-jsdelivr-short-and-clear-guide.html": {
-    "title": "Serving GitHub Files Through the jsDelivr CDN"
-  },
-  "/2026/01/09/jsdelivr-ile-github-dosyalarini-cdn-uzerinden-sunmak.html": {
-    "title": "jsDelivr CDN ile GitHub Dosyalarını Sunmak"
-  },
   "/en/2026/01/12/digitalization-is-not-a-project-it-is-an-earthquake.html": {
     "title": "Digitalization Is an Earthquake, Not a Project"
   },
@@ -653,9 +601,6 @@
   },
   "/tr/2026/07/04/dagtk-sistemlerde-etki-alan-degerlerini-nasl-yonetmeliyiz.html": {
     "title": "Dağıtık Sistemlerde Etki Alanı Değerlerini Yönetmek"
-  },
-  "/en/2026/07/28/what-are-kubernetes-kustomize-helm-charts-and-gitops.html": {
-    "title": "Kubernetes, Kustomize, Helm Charts and GitOps Explained"
   },
   "/en/2026/08/01/designing-a-dynamic-flow-engine.html": {
     "title": "Designing a Dynamic Flow Engine"
@@ -683,10 +628,6 @@
   },
   "/cosmos/2023/09/29/cosmos-db-karmaşık-query-ornekleri.html": {
     "description": "Cosmos DB’de karmaşık ve iç içe geçmiş JSON dokümanları üzerinde sorgular oluşturmak oldukça yaygındır. Bu tür sorguları anlamak için bir örnek üzerinden…"
-  },
-  "/javascript/2023/10/20/serverless-tasarımlarda-dikkat-edilmesi-gereken-hususlar.html": {
-    "description": "Görsel Bing Görüntü Oluşturucu ile hazırlanmıştır Mikro servisler, yazılım geliştirme dünyasında giderek daha fazla popülerlik kazanıyor. Büyük monolitik…",
-    "title": "Serverless Mimari Tasarımında Dikkat Edilecek Noktalar"
   },
   "/kubernetes/mariadb/maxscale/veritabanı/2025/05/30/kubernetes-mariadb-maxscale-cluster-kurulumu.md.html": {
     "description": "Kubernetes üzerinde yüksek erişilebilir, ölçeklenebilir ve merkezi yönetilebilir bir MariaDB kümesi oluşturmak, özellikle kurumsal uygulamalarda önemli bir…"

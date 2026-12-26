@@ -1,18 +1,17 @@
 ---
 layout: post
-title: "Python windows 11 virtual environment problem"
+title: "Python venv Activation Errors in Windows 11 PowerShell"
 date: 2022-10-23
-description: "A short technical note summarizing the basic approach and applicable steps on the Python windows 11 virtual environment problem."
+description: "PowerShell may block Activate.ps1 on Windows 11. Identify the UnauthorizedAccess message and run the virtual environment’s Python interpreter directly."
 categories: Python
 lang: en-US
 translation_key: "windows-11-python-virtual-environment-unauthorizedaccess-problem-f2a5d708"
 permalink: /en/2022/10/23/python-windows-11-virtual-environment-problem.html
 ---
 
-If you get the following error when you want to use virtual env in Windows 11 with Python:
+If PowerShell blocks `Activate.ps1`, check the error message before recreating the environment. In this Windows 11 example, the execution policy blocks the activation script.
 
-
-```powershell 
+```text
 
 .\env\Scripts\activate : File D:\work\fmarslan\python\env\Scripts\Activate.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see 
 about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
@@ -23,10 +22,10 @@ At line:1 char:1
     + FullyQualifiedErrorId : UnauthorizedAccess
 ```
 
-for solution
-``powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Unrestricted
-``
+To use the environment without changing the execution policy, call its interpreter directly from the project directory. Here the environment folder is `env`.
 
-**Source**
-- https://stackoverflow.com/a/72140763
+```powershell
+.\env\Scripts\python.exe --version
+```
+
+[Python documentation on how virtual environments work](https://docs.python.org/3/library/venv.html#how-venvs-work)
