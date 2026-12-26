@@ -1,14 +1,14 @@
 ---
 layout: post
-title: "Solr Nested Field"
+title: "Solr 8.7’de iç içe belgeleri yapılandırma"
 categories: Solr
 lang: tr-TR
-description: "Solr Nested Field konusunda temel yaklaşımı ve uygulanabilir adımları özetleyen kısa bir teknik not."
+description: "Solr 8.7 şemasında üst ve alt belgelerin alanlarını tanımlayın. İç içe belgeleri indeksleyip sorgu sonucunda alt belgeleri üst belgeyle birlikte alın."
 translation_key: "solr-nested-field-d1828d04"
 permalink: /solr/2021/07/28/solr-nested-field.html
 ---
 
-Solrda nested field gibi güzel bir yetenek mevcut bu yetenekten faydalanmak için nasıl bir yapılandırma yapmamız gerekiyor kısaca değinecek olursak (bu anlatımlar 8.7 version için)
+Solr 8.7’de bir üst belgeyle alt belgelerini aynı sorgu sonucunda nasıl alırız? Önce şemadaki alanları tanımlayıp belgeleri indeksleyelim, ardından sorguda `fl=*,[child]` kullanalım.
 
 1. adım scheme.xml içeriği aşağıdaki gibi olmalı
 

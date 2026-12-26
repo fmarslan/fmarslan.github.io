@@ -1,17 +1,16 @@
 ---
 layout: post
-title: "Python windows 11 virtual environment problem"
+title: "Windows 11’de Python sanal ortamını etkinleştirme hatası"
 categories: Python
 lang: tr-TR
-description: "Python windows 11 virtual environment problem konusunda temel yaklaşımı ve uygulanabilir adımları özetleyen kısa bir teknik not."
+description: "Windows 11’de PowerShell, Activate.ps1 dosyasını engellediğinde görülen UnauthorizedAccess hatasını tanıyın ve sanal ortamdaki Python’ı doğrudan çalıştırın."
 translation_key: "windows-11-python-virtual-environment-unauthorizedaccess-problem-f2a5d708"
 permalink: /python/2022/10/23/windows-11-python-virtual-environment-unauthorized-access-problem.html
 ---
 
-Python ile windows 11 de virtual env kullanmak istediğiniz aşağıdaki hatayı aldıysanız
+Windows 11’de PowerShell `Activate.ps1` dosyasını çalıştırmıyorsa sanal ortamı yeniden kurmadan önce hata iletisine bakın. Bu örnekte betiği PowerShell yürütme ilkesi engelliyor.
 
-
-```powershell 
+```text
 
 .\env\Scripts\activate : File D:\work\fmarslan\python\env\Scripts\Activate.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see 
 about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
@@ -22,10 +21,10 @@ At line:1 char:1
     + FullyQualifiedErrorId : UnauthorizedAccess
 ```
 
-Çözüm için
-``powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Unrestricted
-``
+Yürütme ilkesini değiştirmeden sanal ortamı kullanmak için proje dizininden o ortamdaki Python’ı çağırabilirsiniz. Bu örnekte ortamın dizini `env`.
 
-**Kaynak**
-- https://stackoverflow.com/a/72140763
+```powershell
+.\env\Scripts\python.exe --version
+```
+
+[Python belgelerinde sanal ortamların çalışma şekli](https://docs.python.org/3/library/venv.html#how-venvs-work)

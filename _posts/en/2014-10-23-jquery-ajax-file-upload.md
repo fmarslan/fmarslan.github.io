@@ -1,22 +1,22 @@
 ---
 layout: post
-title: "JQuery Ajax File Upload"
+title: "Upload Files with jQuery AJAX and FormData"
 date: 2014-10-23
-description: "A brief technical note outlining the basic approach and applicable steps on jQuery Ajax File Upload."
+description: "Send the selected file as an uploadFile field with FormData and jQuery.ajax. See where the file input, request URL and POST settings fit together."
 categories: javascript
 lang: en-US
 translation_key: "jquery-ajax-file-upload-cf292745"
 permalink: /en/2014/10/23/jquery-ajax-file-upload.html
 ---
 
-If you want to upload a file with JQuery ajax one day, you can do it by running a code like the one below in the change method of the input file object.
+In the file input’s `change` handler, let `item` refer to the input element. Once a file is selected, put `item.files[0]` into `FormData` and send it with `jQuery.ajax`.
 
 ```javascript
 var data = new FormData();
     data.append('uploadFile', item.files[0]);
     jQuery.ajax({
         type : 'post',
-        url : /upload?name=' + item.files[0].name,
+        url : '/upload?name=' + encodeURIComponent(item.files[0].name),
         data : data,
         cache : false,
         contentType : false,

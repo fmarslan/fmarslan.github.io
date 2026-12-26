@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Serving GitHub Files via CDN with jsDelivr (Short and Clear Guide)"
+title: "Pin GitHub Files to a Commit on the jsDelivr CDN"
 date: 2026-01-09
-description: "A practical way to serve public GitHub repo files via CDN in a commit-based, immutable and cache-friendly way with jsDelivr."
+description: "Turn a public GitHub file link into a jsDelivr URL pinned to a commit SHA. Use it in a script tag and check the response with curl."
 tags:
   - cdn
   - jsdelivr
@@ -12,66 +12,35 @@ tags:
 lang: en-US
 translation_key: "jsdelivr-ile-github-dosyalarini-cdn-uzerinden-sunmak-0e1ef7af"
 permalink: /en/2026/01/09/serving-github-files-via-cdn-with-jsdelivr-short-and-clear-guide.html
+x_default_url: /2026/01/09/jsdelivr-ile-github-dosyalarini-cdn-uzerinden-sunmak.html
+image: /assets/img/jsdelivr-commit-pin.png
+image_alt: "A pin marking one commit on a branching timeline"
 ---
 
-If you want to serve a single file in a public GitHub repo quickly, securely and without cache problems, there is no need for extra infrastructure for most scenarios.
-**jsDelivr** allows you to use GitHub directly as a CDN source.
+A script URL that follows `main` can point to different code after a push. To keep a page on the version you reviewed, put the full commit SHA after `@` in the jsDelivr URL.
 
-This article focuses on **“how to use it correctly”** rather than “why”.
+## Pin a file from GitHub
 
-
-
-## Basic URL format
+Here is [this blog’s post-enhancements.js](https://github.com/fmarslan/fmarslan.github.io/blob/a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js) at a specific commit. Its CDN address keeps the repository name, the SHA and the path to the file.
 
 ```text
-https://cdn.jsdelivr.net/gh/<user>/<repo>@<version>/<path>
-```
-
-* `<user>`: GitHub username
-* `<repo>`: repository name
-* `<version>`: **commit SHA**, tag or branch
-* `<path>`: file path in repo
-
-> Critical point: **use commit SHA as version.**
-> Using Branch or `main` produces a cache surprise.
-
-
-
-## Real example (file in this blog)
-
-Source file (GitHub):
-
-```
-https://github.com/fmarslan/fmarslan.github.io/blob/a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js
-```
-
-jsDelivr CDN URL:
-
-```
 https://cdn.jsdelivr.net/gh/fmarslan/fmarslan.github.io@a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js
 ```
 
-Usage in HTML:
+For another public repository, start with `https://cdn.jsdelivr.net/gh/<owner>/<repo>@<commit>/<path>`. Copy the SHA from the GitHub permalink and keep the path after it.
+
+## Load the pinned version in HTML
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/fmarslan/fmarslan.github.io@a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js"></script>
 ```
 
-This URL:
+When you release a change, replace the SHA in `src`. That gives the new file a separate cache entry and leaves pages using the old URL on the previous version.
 
-* Immutable
-* CDN cache works safely
-* When the file changes, it means **new commit = new URL**
-
-
-
-## CLI and runtime examples
-
-### curls
+## Check the response with curl or Node.js
 
 ```bash
-curl -L \
-"https://cdn.jsdelivr.net/gh/fmarslan/fmarslan.github.io@a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js"
+curl -fL "https://cdn.jsdelivr.net/gh/fmarslan/fmarslan.github.io@a3d76ec02081dfc283f20980ef41797978141d7b/assets/js/post-enhancements.js"
 ```
 
 ### Node.js
@@ -89,59 +58,10 @@ const content = await res.text();
 console.log(content);
 ```
 
+## Troubleshooting
 
+**404 response.** Check the owner, repository and file path, including case. Open the GitHub permalink to confirm the file existed at that commit and is public.
 
-## Good practices (important for prod)
+**Old version.** Compare the SHA in the page’s actual script URL with the commit you intended to deploy. Pushing a new commit leaves the pinned URL unchanged.
 
-* **Use Commit SHA**
-  → There is no cache invalidation problem.
-* If the file has been updated
-  → **new commit, new URL**.
-* jsDelivr **offers public repo only**.
-* If authentication, confidential data, PII
-  → this method is **wrong**.
-* For critical prod loads
-  → Consider your own edge solution like S3 + CloudFront / Cloudflare.
-
-
-
-## Common problems
-
-**I'm getting a 404**
-
-* Repo name, path or commit SHA is incorrect.
-* Check if the file actually exists in that commit.
-
-**File sounds old**
-
-* You are using Branch.
-* Switch to Commit SHA.
-
-**Access is slow on corporate network**
-
-* jsDelivr rate-limit or network policy.
-*Alternative CDN may be required.
-
-
-
-## When does it make sense and when does it not?
-
-**Makes sense**
-
-* Blog, documentation, static JS/CSS
-* Small helper scripts
-* Immutable assets
-
-**Unreasonable**
-
-* Secret code
-* Frequently changing runtime dependencies
-* Critical prod components requiring SLA
-
-
-
-In summary:
-If you want **public**, **small** and **the URL should change when it changes**, jsDelivr is sufficient.
-The problem here is not technical; **using branch URL in wrong place**.
-
-If you want, in the next step, we can put the **S3 + CloudFront** or **Cloudflare Workers** equivalents of the same file side by side and clarify the differences.
+This pattern works well for small public scripts and stylesheets. Keep private files and anything that requires authentication on a service you control.

@@ -1,17 +1,24 @@
 ---
 layout: post
-title: "Creating a new certificate with OpenVPN and Easyrsa"
+title: "How to Create an OpenVPN Client Certificate with EasyRSA"
 date: 2021-04-11
-description: "A short technical note outlining the basic approach and applicable steps for creating new certificates with OpenVPN and Easyrsa."
+description: "Request, sign and verify an OpenVPN client certificate with an existing CA. This 2021 EasyRSA example includes the original OpenSSL output."
 categories: easyrsa
 lang: en-US
 translation_key: "openvpn-ve-easyrsa-ile-yeni-sertifika-olusturma-17052b82"
 permalink: /en/2021/04/11/creating-a-new-certificate-with-openvpn-and-easyrsa.html
+x_default_url: /easyrsa/2021/04/11/openvpn-ve-easyrsa-ile-yeni-sertifika-olusturma.html
+image: /assets/img/openvpn-client-certificate.png
+image_alt: "Certificate with a key in its seal"
 ---
 
-A small note ca file should be ready and your system should be installed to remember when you need it.
+With OpenVPN already configured and a certificate authority (CA) in place, each new client needs its own key and certificate. This example follows the request from `gen-req` through signing to verification with `openssl verify`.
 
-Creating a Certificate Request
+**Version scope.** The terminal output in this April 11, 2021 note identifies OpenSSL 1.1.1c FIPS. It records neither the OpenVPN nor the EasyRSA version. The dates and validity period below belong to that example.
+
+## Create the certificate request
+
+Replace `{name}` with the same client name throughout. The original command uses [`nopass`](https://github.com/OpenVPN/easy-rsa/blob/master/easyrsa3/easyrsa), which leaves the client private key unencrypted. Protect access to that file.
 
 ```sh
 ./easyrsa gen-req {name} nopass
@@ -37,8 +44,9 @@ Keypair and certificate request completed. Your files are:
 req: [easyrsapath]/pki/reqs/[name].req
 key: [easyrsapath]/pki/private/[name].key
 
- ```
-signing
+```
+
+## Sign the client request
 
 ```sh
 ./easyrsa sign-req client {name}
@@ -75,7 +83,8 @@ Data Base Updated
 Certificate created at: [easyrsapath]/pki/issued/[name].crt
 
 ```
-verification
+
+## Verify the certificate
 
 ```sh
 openssl verify -CAfile pki/ca.crt pki/issued/{name}.crt
@@ -84,7 +93,7 @@ pki/issued/[name].crt: OK
 
 ```
 
-Copying certificates to Open VPN
+## Copy the client certificate and key
 
 ```sh
 
@@ -93,7 +102,7 @@ cp pki/private/{name}.key {openvpnpath}/client/.
 
 ```
 
-If we are going to define a private IP address for the client, we create a file named {name} in the ccd folder and add our rules to it as follows.
+In this setup, the optional static IP assignment goes in the client’s `{name}` file under `ccd`.
 
 ```sh
 ifconfig-push 10.10.10.200 255.255.255.0

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Kubernetes, Kustomize, Helm Chart ve GitOps Nedir? Birlikte Nasıl Çalışırlar?"
+title: "Kubernetes’te GitOps için Helm mi, Kustomize mı?"
 date: 2026-07-28
-description: "Kubernetes, Helm, Kustomize ve GitOps aynı dağıtım sürecinin farklı katmanlarını yönetir. Hangi aracın neyi çözdüğünü ve birlikte nasıl çalıştıklarını inceliyorum."
+description: "orders-api örneğinde Helm ile paketleme ve Kustomize ile ortam farklarını yönetme seçeneklerini karşılaştırın. GitOps bu karara nasıl bağlanıyor?"
 image: /assets/img/kubernetes-delivery-layers-cover.png
 image_alt: "Paketleme, ortam özelleştirme ve GitOps uzlaştırma katmanlarını gösteren geometrik kapak"
 tags:
@@ -14,12 +14,13 @@ tags:
 lang: tr-TR
 translation_key: "kubernetes-helm-kustomize-gitops-7c2f4a91"
 permalink: /tr/2026/07/28/kubernetes-kustomize-helm-chart-ve-gitops-nedir.html
+x_default_url: /tr/2026/07/28/kubernetes-kustomize-helm-chart-ve-gitops-nedir.html
 published: true
 ---
 
-Kubernetes öğrenmeye başlayanların karşısına kısa süre içinde yeni kavramlar çıkar: YAML manifestleri, Helm Chart, Kustomize, GitOps, Argo CD ve Flux. Bu kavramların her biri farklı bir problemi çözer. Ancak çoğu kaynak onları tek tek anlattığı için araçların birbirleriyle ilişkisini görmek zorlaşabilir.
+`orders-api` geliştirme ortamında tek kopya, üretimde dört kopya çalışacaksa bu farkı bir Kustomize overlay ile tanımlarım. Başka ekipler uygulamayı kendi ayarlarıyla kuracaksa sürüm verebildiğim bir Helm chart hazırlarım.
 
-Bu yazının amacı bütün komutları ezberletmek değil, büyük resmi kurmaktır: Kubernetes neyi çalıştırır, Helm neyi paketler, Kustomize neyi özelleştirir ve GitOps bu süreci nasıl yönetir?
+[Helm ve Kustomize karşılaştırmasında](#helm-vs-kustomize) paketleme, bağımlılıklar ve ortam farklarına göre seçim yapabilirsiniz. Her iki durumda da Argo CD veya Flux gibi bir GitOps aracı Git’te tanımladığınız durumla Kubernetes’te çalışan kaynakları karşılaştırabilir.
 
 ## Önce temel problem: Kubernetes ne yapar?
 
@@ -189,6 +190,7 @@ Kustomize özellikle şu durumlarda uygundur:
 Kustomize bir paket yöneticisi değildir. Chart bağımlılıkları, Chart repository'si veya release geçmişi gibi Helm özelliklerini sağlamaz. Onun temel işi mevcut manifestleri düzenlemek ve birleştirmektir.
 
 ## Helm mi, Kustomize mı?
+{: #helm-vs-kustomize}
 
 Bu soru çoğu zaman iki araçtan yalnızca biri seçilmek zorundaymış gibi sorulur. Oysa araçların güçlü olduğu alanlar farklıdır.
 

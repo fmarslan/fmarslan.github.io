@@ -1,16 +1,23 @@
 ---
 layout: post
-title: "OpenVPN ve Easyrsa ile yeni sertifika oluşturma"
+title: "EasyRSA ile OpenVPN istemci sertifikası oluşturma"
 categories: easyrsa
 lang: tr-TR
-description: "OpenVPN ve Easyrsa ile yeni sertifika oluşturma konusunda temel yaklaşımı ve uygulanabilir adımları özetleyen kısa bir teknik not."
+description: "Mevcut bir sertifika otoritesiyle OpenVPN istemci sertifikası oluşturma, imzalama ve doğrulama adımlarını 2021 tarihli EasyRSA çıktısı üzerinden izleyin."
 translation_key: "openvpn-ve-easyrsa-ile-yeni-sertifika-olusturma-17052b82"
 permalink: /easyrsa/2021/04/11/openvpn-ve-easyrsa-ile-yeni-sertifika-olusturma.html
+x_default_url: /easyrsa/2021/04/11/openvpn-ve-easyrsa-ile-yeni-sertifika-olusturma.html
+image: /assets/img/openvpn-client-certificate.png
+image_alt: "Mühründe anahtar bulunan sertifika"
 ---
 
-Lazım olduğunda hatırlamak adına küçük bi not ca dosyası hazır olmalı siteminiz kurulu olmalı
+OpenVPN kuruluysa ve sertifika otoriteniz (CA) hazırsa yeni istemci için bir anahtar ve sertifika oluşturabilirsiniz. Bu örnekte `gen-req` ile başlayan isteği imzalayıp sertifikayı `openssl verify` ile doğruluyoruz.
 
-Sertifika İsteği Oluşturma
+**Sürüm kapsamı.** 11 Nisan 2021 tarihli bu notta terminal çıktısı OpenSSL 1.1.1c FIPS sürümünü gösteriyor. OpenVPN ve EasyRSA sürümleri kayıtta yer almıyor. Aşağıdaki tarihler ve geçerlilik süresi bu örneğe ait.
+
+## Sertifika isteğini oluşturma
+
+Tüm adımlarda `{name}` yerine aynı istemci adını yazın. Örnekteki [`nopass`](https://github.com/OpenVPN/easy-rsa/blob/master/easyrsa3/easyrsa) seçeneği istemcinin özel anahtarını şifrelemeden kaydeder. Bu dosyaya erişimi sınırlandırın.
 
 ```sh
 ./easyrsa gen-req {name} nopass
@@ -36,8 +43,9 @@ Keypair and certificate request completed. Your files are:
 req: [easyrsapath]/pki/reqs/[name].req
 key: [easyrsapath]/pki/private/[name].key
 
- ```
-İmzalama
+```
+
+## İstemci isteğini imzalama
 
 ```sh
 ./easyrsa sign-req client {name}
@@ -74,7 +82,8 @@ Data Base Updated
 Certificate created at: [easyrsapath]/pki/issued/[name].crt
 
 ```
-Doğrulama
+
+## Sertifikayı doğrulama
 
 ```sh
 openssl verify -CAfile pki/ca.crt pki/issued/{name}.crt
@@ -83,7 +92,7 @@ pki/issued/[name].crt: OK
 
 ```
 
-Sertifikaları Open vpn e kopyalama
+## İstemci sertifikasını ve anahtarını kopyalama
 
 ```sh
 
@@ -92,7 +101,7 @@ cp pki/private/{name}.key {openvpnpath}/client/.
 
 ```
 
-Eğer client için özel ip adresi tanımlayacak isek ccd klasöründe {name} adında bir file oluşturup içine aşağıdaki gibi kurallarımızı ekliyoruz
+Bu kurulumda istemciye sabit IP atamak için `ccd` dizinindeki `{name}` dosyasına şu satırı ekliyoruz.
 
 ```sh
 ifconfig-push 10.10.10.200 255.255.255.0

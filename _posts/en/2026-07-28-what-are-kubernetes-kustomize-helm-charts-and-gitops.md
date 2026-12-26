@@ -1,20 +1,21 @@
 ---
 layout: post
-title: "What Are Kubernetes, Kustomize, Helm Charts, and GitOps?"
+title: "Helm vs Kustomize in a Kubernetes GitOps Workflow"
 date: 2026-07-28
-description: "Kubernetes, Helm, Kustomize, and GitOps manage different layers of delivery. I explain what each one solves and how they work together."
+description: "Compare Helm charts and Kustomize overlays for orders-api. See how Argo CD or Flux reconciles the desired state in Git with the Kubernetes cluster."
 image: /assets/img/kubernetes-delivery-layers-cover.png
 image_alt: "Geometric cover showing packaging, environment customization, and GitOps reconciliation layers"
 tags: [kubernetes, helm, kustomize, gitops, devops]
 lang: en-US
 translation_key: "kubernetes-helm-kustomize-gitops-7c2f4a91"
 permalink: /en/2026/07/28/what-are-kubernetes-kustomize-helm-charts-and-gitops.html
+x_default_url: /tr/2026/07/28/kubernetes-kustomize-helm-chart-ve-gitops-nedir.html
 published: true
 ---
 
-Soon after learning Kubernetes, we encounter another set of terms: YAML manifests, Helm Charts, Kustomize, GitOps, Argo CD, and Flux. Each solves a different problem, but learning them in isolation can make their relationship harder to see.
+Should `orders-api` run one replica in development and four in production? If that is the only difference, I would start with a Kustomize overlay. If other teams need a versioned package with settings they can choose, I would publish a Helm chart.
 
-The goal of this article is not to turn every command into a tutorial. It is to build a useful mental model: what Kubernetes runs, what Helm packages, what Kustomize customizes, and how GitOps changes the way the resulting configuration reaches a cluster.
+[Compare Helm and Kustomize](#helm-vs-kustomize) by packaging needs, dependencies and environment differences. With either choice, a GitOps controller such as Argo CD or Flux can compare what Git declares with what is running in Kubernetes.
 
 ## Start with the Core Problem: What Does Kubernetes Do?
 
@@ -184,6 +185,7 @@ Kustomize is a good fit when:
 Kustomize is not a package manager. It does not provide a Chart repository, Chart dependencies, or the same release abstraction that Helm provides. Its primary job is composing and customizing resources.
 
 ## Helm or Kustomize?
+{: #helm-vs-kustomize}
 
 The question often assumes that one tool must replace the other. Their strongest use cases, however, are not identical.
 

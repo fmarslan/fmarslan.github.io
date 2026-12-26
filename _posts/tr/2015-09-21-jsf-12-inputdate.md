@@ -1,14 +1,14 @@
 ---
 layout: post
-title: "JSF 1.2 InputDate"
+title: "JSF 1.2 için jQuery ile tarih seçici bileşeni"
 categories: JSF
 lang: tr-TR
-description: "JSF 1.2 InputDate konusunda temel yaklaşımı ve uygulanabilir adımları özetleyen kısa bir teknik not."
+description: "JSF 1.2 için InputDate bileşenini ve bu bileşenin HTML çıktısını üreten sınıfı inceleyin. Tarih seçimi için xdsoft datetimepicker kullanılıyor."
 translation_key: "jsf-12-inputdate-61845e4c"
 permalink: /jsf/2015/09/21/jsf-12-inputdate.html
 ---
 
-inputdate ve render classları aşağıdadır sayfanıza xdsoft datetimepicker(jQuery) kütüphanesini eklemeniz gerekmektedir.
+JSF 1.2 sayfasında tarih seçmek için `InputDate` bileşenini ve HTML çıktısını oluşturan sınıfı birlikte kullanıyoruz. Önce sayfaya jQuery ve xdsoft datetimepicker eklentisini ekleyin.
 
  Input Date
 ```java

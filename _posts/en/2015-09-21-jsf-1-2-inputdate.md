@@ -1,15 +1,15 @@
 ---
 layout: post
-title: "JSF 1.2 InputDate"
+title: "Build a Date Picker for JSF 1.2 with jQuery"
 date: 2015-09-21
-description: "A short technical note on JSF 1.2 InputDate outlining the basic approach and applicable steps."
+description: "Connect a JSF 1.2 InputDate component to the xdsoft jQuery date picker. The example includes the Java component and its renderer."
 categories: JSF
 lang: en-US
 translation_key: "jsf-12-inputdate-61845e4c"
 permalink: /en/2015/09/21/jsf-1-2-inputdate.html
 ---
 
-The inputdate and render classes are below. You need to add the xdsoft datetimepicker (jQuery) library to your page.
+The `InputDate` component uses a renderer to attach a date picker to a JSF 1.2 input. Include jQuery and the xdsoft datetimepicker plugin on the page before using the component.
 
  Input Date
 ```java
